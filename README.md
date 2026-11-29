@@ -57,7 +57,7 @@ console.log(direct.sentiment_label);
 - Check aggregate API health and per-service health/statistics
 - Pull detailed ticker reports for a configurable lookback window
 - Search and compare tickers across datasets
-- Generate AI-written explanations for Reddit and News stock trends
+- Generate AI-written explanations for Reddit, X and News stock trends
 - Use the same client shape across all supported stock datasets
 
 ## Namespaces
@@ -322,7 +322,8 @@ Contributor metrics expose `mentions`, nullable `sentiment_score`, and nullable 
 | Tier | Monthly Requests | Burst Limit |
 |------|------------------|-------------|
 | Free | 250 | 100/min |
-| Paid | Unlimited | 1000/min |
+| Hobby | 250,000 | 1000/min |
+| Professional | 2,500,000 | 1000/min |
 
 Successful protected responses include rate-limit headers.
 
