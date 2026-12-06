@@ -540,6 +540,31 @@ describe('Reddit trending', () => {
   });
 });
 
+describe('Reddit subreddit history', () => {
+  it('passes the UTC date bounds, filter and pagination and preserves null sentiment', async () => {
+    const row = {
+      date: '2026-12-05', subreddit: 'stocks', ticker: 'AAPL', mentions: 2,
+      explicit_mentions: 1, inherited_mentions: 1, unique_posts: 1,
+      sentiment_score: null, bullish_pct: null, bearish_pct: null, total_upvotes: 4,
+    };
+    mockFetch(200, [row]);
+    expect(await client().reddit.trendingSubredditTickers({
+      from: '2026-12-05', to: '2026-12-05', subreddits: 'r/stocks,investing', limit: 1, offset: 0,
+    })).toEqual([row]);
+    expect(requestUrl().pathname).toBe('/reddit/stocks/v1/trending/subreddits/tickers');
+    expect(requestParams()).toEqual({
+      from: '2026-12-05', to: '2026-12-05', subreddits: 'r/stocks,investing', limit: '1', offset: '0',
+    });
+  });
+
+  it('returns an empty crypto page without adding query parameters', async () => {
+    mockFetch(200, []);
+    expect(await client().crypto.trendingSubredditTokens()).toEqual([]);
+    expect(requestUrl().pathname).toBe('/reddit/crypto/v1/trending/subreddits/tokens');
+    expect(requestParams()).toEqual({});
+  });
+});
+
 // ── Reddit stock ────────────────────────────────────────────────────
 
 describe('Reddit stock', () => {

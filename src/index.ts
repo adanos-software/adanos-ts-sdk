@@ -53,7 +53,7 @@ export interface TrendingOptions {
   days?: number;
   /** Max results (1-100). Default: 20. */
   limit?: number;
-  /** Pagination offset. Default: 0. */
+  /** Pagination offset (0 to 2147483647). Default: 0. */
   offset?: number;
   /** Filter by "stock", "etf", "all", or undefined for all. */
   type?: string;
@@ -78,6 +78,11 @@ export interface StockOptions {
 }
 
 /** Alias — compare accepts the same options as a single-stock lookup. */
+export interface SubredditTrendingOptions extends TrendingGroupOptions {
+  /** Comma-separated subreddit names, up to 25, with optional r/ prefixes. */
+  subreddits?: string;
+}
+
 export type CompareOptions = StockOptions;
 export type SearchOptions = Pick<TrendingGroupOptions, 'limit'>;
 export type MarketSentimentOptions = Pick<TrendingGroupOptions, 'from' | 'to' | 'days'>;
@@ -91,7 +96,7 @@ export interface RawMentionsOptions {
   days?: number;
   /** Max raw rows to return. */
   limit?: number;
-  /** Pagination offset. Default: 0. */
+  /** Pagination offset (0 to 2147483647). Default: 0. */
   offset?: number;
   /** Include inherited Reddit thread context where supported. */
   includeInherited?: boolean;
@@ -155,6 +160,27 @@ export interface UnsupportedAssetErrorResponse {
 
 // Reddit response types
 
+interface SubredditDay {
+  date: string;
+  subreddit: string;
+  mentions: number;
+  explicit_mentions: number;
+  inherited_mentions: number;
+  unique_posts: number;
+  sentiment_score?: number | null;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
+  total_upvotes: number;
+}
+
+export interface RedditSubredditTickerDay extends SubredditDay {
+  ticker: string;
+}
+
+export interface CryptoSubredditTokenDay extends SubredditDay {
+  symbol: string;
+}
+
 export interface TrendingStock {
   ticker: string;
   buzz_score: number;
@@ -162,9 +188,9 @@ export interface TrendingStock {
   mentions: number;
   unique_posts: number;
   subreddit_count: number;
-  sentiment_score: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  sentiment_score: number | null;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   total_upvotes: number;
   company_name?: string | null;
   trend_history?: number[];
@@ -245,8 +271,8 @@ export interface HealthResponse {
   status: string;
   service?: string | null;
   version?: string | null;
-  total_mentions?: number;
-  tickers_tracked?: number;
+  total_mentions?: number | null;
+  tickers_tracked?: number | null;
   scheduler?: SchedulerStatus | null;
   error?: string | null;
 }
@@ -255,8 +281,8 @@ export interface CryptoHealthResponse {
   status: string;
   service?: string | null;
   version?: string | null;
-  total_mentions?: number;
-  tokens_tracked?: number;
+  total_mentions?: number | null;
+  tokens_tracked?: number | null;
   scheduler?: CryptoSchedulerStatus | null;
   error?: string | null;
 }
@@ -274,8 +300,8 @@ export interface XHealthResponse {
   status: string;
   service: string;
   version: string;
-  total_mentions: number;
-  tickers_tracked: number;
+  total_mentions: number | null;
+  tickers_tracked: number | null;
   scheduler?: XSchedulerStatus | null;
   error?: string | null;
 }
@@ -286,8 +312,8 @@ export interface PolymarketHealthResponse {
   status: string;
   service: string;
   version: string;
-  total_mentions: number;
-  tickers_tracked: number;
+  total_mentions: number | null;
+  tickers_tracked: number | null;
   scheduler?: PolymarketSchedulerStatus | null;
   error?: string | null;
 }
@@ -382,8 +408,8 @@ export interface RedditMarketSentiment {
   positive_count: number;
   negative_count: number;
   neutral_count: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   trend_history: number[];
   drivers: MarketSentimentDriver[];
 }
@@ -413,9 +439,9 @@ interface TrendingGroupBase {
   trend: 'rising' | 'falling' | 'stable';
   mentions: number;
   unique_tickers: number;
-  sentiment_score: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  sentiment_score: number | null;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   total_upvotes: number;
   top_tickers: string[];
   trend_history?: number[];
@@ -439,9 +465,9 @@ export interface NewsTrendingStock {
   trend: 'rising' | 'falling' | 'stable';
   mentions: number;
   source_count: number;
-  sentiment_score: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  sentiment_score: number | null;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   company_name?: string | null;
   trend_history?: number[];
 }
@@ -457,8 +483,8 @@ export interface NewsSourceCount {
 
 export interface NewsTopMention {
   text_snippet: string;
-  sentiment_score: number;
-  sentiment_label: string;
+  sentiment_score: number | null;
+  sentiment_label: string | null;
   source: string;
   created_utc: string;
 }
@@ -507,9 +533,9 @@ interface NewsTrendingGroupBase {
   mentions: number;
   unique_tickers: number;
   source_count: number;
-  sentiment_score: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  sentiment_score: number | null;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   top_tickers: string[];
   trend_history?: number[];
 }
@@ -551,8 +577,8 @@ export interface NewsMarketSentiment {
   positive_count: number;
   negative_count: number;
   neutral_count: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   trend_history: number[];
   drivers: MarketSentimentDriver[];
 }
@@ -590,6 +616,7 @@ export interface XTrendingStock {
   bearish_pct?: number | null;
   total_upvotes?: number | null;
   unique_tweets?: number | null;
+  unique_authors?: number | null;
   trend_history?: number[];
 }
 
@@ -605,6 +632,7 @@ export interface XStockDetail {
   neutral_count?: number | null;
   total_upvotes?: number | null;
   unique_tweets?: number | null;
+  unique_authors?: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   bullish_pct?: number | null;
   bearish_pct?: number | null;
@@ -650,6 +678,7 @@ export interface XCompareStockItem {
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_tweets: number;
+  unique_authors?: number;
   sentiment_score?: number | null;
   bullish_pct?: number | null;
   bearish_pct?: number | null;
@@ -716,8 +745,8 @@ export interface XMarketSentiment {
   positive_count: number;
   negative_count: number;
   neutral_count: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   trend_history: number[];
   drivers: MarketSentimentDriver[];
 }
@@ -1123,12 +1152,14 @@ export interface CryptoMarketSentiment {
   subreddit_count: number;
   total_upvotes: number;
   active_tickers: number;
+  /** Number of active symbols, equal to active_tickers. */
+  active_symbols: number;
   sentiment_score?: number | null;
   positive_count: number;
   negative_count: number;
   neutral_count: number;
-  bullish_pct: number;
-  bearish_pct: number;
+  bullish_pct: number | null;
+  bearish_pct: number | null;
   trend_history: number[];
   drivers: CryptoMarketSentimentDriver[];
 }
@@ -1317,6 +1348,16 @@ export class RedditNamespace extends PlatformNamespace {
       limit: options.limit,
       offset: options.offset,
       type: options.type,
+    });
+  }
+
+  /** Get daily Reddit tickers by subreddit, oldest UTC day first. */
+  async trendingSubredditTickers(options: SubredditTrendingOptions = {}): Promise<RedditSubredditTickerDay[]> {
+    return this.request('/trending/subreddits/tickers', {
+      ...periodParams(options),
+      limit: options.limit,
+      offset: options.offset,
+      subreddits: options.subreddits,
     });
   }
 
@@ -1671,6 +1712,16 @@ export class RedditCryptoNamespace extends PlatformNamespace {
       ...periodParams(options),
       limit: options.limit,
       offset: options.offset,
+    });
+  }
+
+  /** Get daily Reddit tokens by subreddit, oldest UTC day first. */
+  async trendingSubredditTokens(options: SubredditTrendingOptions = {}): Promise<CryptoSubredditTokenDay[]> {
+    return this.request('/trending/subreddits/tokens', {
+      ...periodParams(options),
+      limit: options.limit,
+      offset: options.offset,
+      subreddits: options.subreddits,
     });
   }
 
