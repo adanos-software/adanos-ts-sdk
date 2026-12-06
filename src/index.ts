@@ -1151,9 +1151,10 @@ export interface CryptoMarketSentiment {
   unique_posts: number;
   subreddit_count: number;
   total_upvotes: number;
-  active_tickers: number;
-  /** Number of active symbols, equal to active_tickers. */
+  /** Number of crypto symbols with activity in the selected period. */
   active_symbols: number;
+  /** @deprecated Use active_symbols. Both fields carry the same value. */
+  active_tickers: number;
   sentiment_score?: number | null;
   positive_count: number;
   negative_count: number;

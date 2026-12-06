@@ -385,6 +385,7 @@ const CRYPTO_MARKET_SENTIMENT = {
   unique_posts: 210,
   subreddit_count: 8,
   total_upvotes: 9021,
+  active_symbols: 54,
   active_tickers: 54,
   sentiment_score: 0.12,
   positive_count: 312,
@@ -1351,11 +1352,12 @@ describe('Reddit crypto', () => {
     expect(result.results[0].summary.mentions).toBe(321);
   });
 
-  it('returns crypto market sentiment with active_tickers', async () => {
+  it('returns active_symbols and keeps the equal active_tickers alias', async () => {
     mockFetch(200, CRYPTO_MARKET_SENTIMENT);
     const result = await client().crypto.marketSentiment({ days: 7 });
     expect(requestUrl().pathname).toBe('/reddit/crypto/v1/market-sentiment');
-    expect(result.active_tickers).toBe(54);
+    expect(result.active_symbols).toBe(54);
+    expect(result.active_tickers).toBe(result.active_symbols);
     expect(result.drivers[0].symbol).toBe('BTC');
   });
 
