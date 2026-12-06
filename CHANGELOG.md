@@ -7,6 +7,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-06
+
+- Add daily subreddit history for Reddit Stocks and Reddit Crypto.
+- Align nullable sentiment and health counters with API 1.57.0. With `strictNullChecks`, check affected response values for `null` before use.
+- Expose X `unique_authors` and Reddit Crypto `active_symbols`. The deprecated Crypto `active_tickers` alias stays available.
+
 ## [2.8.1] - 2026-11-16
 
 ### Changed
