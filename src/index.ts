@@ -510,6 +510,8 @@ export interface NewsSearchResultItem {
 export interface NewsStockSentiment {
   ticker: string;
   found: boolean;
+  /** Asset kind returned by API 1.58 and later. */
+  type?: 'stock' | 'etf';
   company_name?: string | null;
   buzz_score?: number | null;
   mentions?: number | null;
@@ -837,6 +839,8 @@ export interface PolymarketTopMention {
 export interface PolymarketStockDetail {
   ticker: string;
   found: boolean;
+  /** Asset kind returned by API 1.58 and later. */
+  type?: 'stock' | 'etf';
   company_name?: string | null;
   buzz_score?: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
@@ -1675,7 +1679,7 @@ export class PolymarketNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare Polymarket Graph keys without rewriting listing aliases or share classes. */
+  /** Compare Polymarket company or ETF keys and country-qualified listing symbols. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<PolymarketCompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
