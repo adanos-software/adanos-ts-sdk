@@ -62,3 +62,14 @@ describe('Polymarket Graph contract over HTTP', () => {
     expect(result.stocks[0].trend_history).toBeUndefined();
   });
 });
+
+it.each([
+  { service: 'news', alias: 'PHG.US', key: 'PHIA', type: 'stock' },
+  { service: 'polymarket', alias: 'SPY.US', key: 'SPY', type: 'etf' },
+] as const)('reads $service detail for $alias', async ({ service, alias, key, type }) => {
+  status = 200;
+  payload = { ticker: key, found: true, type };
+  const client = new AdanosClient({ apiKey: 'test-key', baseUrl });
+  expect(await client[service].stock(alias)).toEqual({ ticker: key, found: true, type });
+  expect(requestUrl.pathname).toBe(`/${service}/stocks/v1/stock/${alias}`);
+});
