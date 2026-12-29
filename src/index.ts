@@ -1414,7 +1414,7 @@ export class RedditNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare up to 10 Reddit tickers. Entries containing a dollar sign get zero activity. */
+  /** Compare up to 10 distinct Reddit tickers, ignoring case. Entries with a $ get zero activity. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<CompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
@@ -1755,7 +1755,7 @@ export class RedditCryptoNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare up to 10 tokens. Entries containing a dollar sign get zero activity. */
+  /** Compare up to 10 distinct tokens, ignoring case. Entries with a $ get zero activity. */
   async compare(symbols: string[], options: CompareOptions = {}): Promise<CryptoCompareResponse> {
     return this.request('/compare', {
       symbols: symbols.join(','),

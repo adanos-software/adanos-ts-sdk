@@ -65,7 +65,7 @@ X, News and Polymarket now use the same ticker for a company. A listing such as 
 
 - Use `BRK` for Berkshire on these three services. Share classes such as `BRK.B` return HTTP 422. Reddit Stocks still accepts share classes.
 - Listings work with or without a [country suffix](https://adanos.com/ticker-database/country-suffixes/), for example `SAP.DE`. Unknown or ambiguous symbols return 404 on detail and mentions. A temporary lookup failure returns 503.
-- Compare accepts up to ten entries. `GOOG` and `GOOGL` use two slots but share one result. Match by ticker instead of position.
+- Compare allows ten distinct spellings, ignoring case. `GOOG` and `goog` count once. `GOOG` and `GOOGL` count twice and share one result. Match rows by ticker.
 - Send `TSLA` or `BTC` without a `$`. The SDK passes symbols through. A `$` anywhere in a ticker or token path returns 422. Compare gives that entry a zero-activity row. Search still ignores `$`.
 
 If you stored X tickers before API 1.60, search by company name to refresh them. For example, Airbus now uses `AIR.PA`. Refresh saved X history after the recount. Market Buzz now estimates the rest of the current UTC day from comparable weekdays or weekend days.
@@ -223,7 +223,7 @@ Across platforms, each `trend_history` value represents its own UTC calendar day
 | `mentions(ticker, { from, to, days, limit, offset, includeInherited })` | Raw Reddit mention rows |
 | `explain(ticker)` | AI-generated trend explanation |
 | `search(query, { limit })` | Search stocks by name or ticker with API-managed recent summaries |
-| `compare(tickers, { from, to, days })` | Compare up to 10 stocks |
+| `compare(tickers, { from, to, days })` | Compare up to 10 distinct ticker spellings |
 | `marketSentiment({ from, to, days })` | Service-level Reddit market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
@@ -241,7 +241,7 @@ Period options: use `from` and `to` as `YYYY-MM-DD` inclusive UTC dates for repr
 | `mentions(ticker, { from, to, days, limit, offset })` | Raw news mention rows |
 | `explain(ticker)` | AI-generated explanation from news context |
 | `search(query, { limit })` | Search stocks in the news dataset with API-managed recent summaries |
-| `compare(tickers, { from, to, days })` | Compare up to 10 stocks in news |
+| `compare(tickers, { from, to, days })` | Compare up to 10 distinct ticker spellings in news |
 | `marketSentiment({ from, to, days })` | Service-level News market sentiment snapshot |
 | `stats()` | News dataset statistics |
 | `health()` | Public news service health |
