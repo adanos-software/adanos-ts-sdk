@@ -33,7 +33,7 @@ describe('Polymarket Graph contract over HTTP', () => {
   });
 
   it.each([
-    { ticker: 'BK', code: 404, body: { detail: { error_code: 'unsupported_ticker', message: 'Unsupported ticker BK.' } } },
+    { ticker: 'PTY', code: 404, body: { detail: { error_code: 'unsupported_ticker', message: 'Unsupported ticker PTY.' } } },
     ...['BRK.B', 'BRK-B', '$AAPL'].map((ticker) => ({
       ticker, code: 422, body: { detail: [{ loc: ['path', 'ticker'], msg: 'Invalid Graph key', type: 'string_pattern_mismatch' }] },
     })),
@@ -51,13 +51,13 @@ describe('Polymarket Graph contract over HTTP', () => {
   it.each([null, 0])('preserves compare score %s without rewriting aliases', async (buzzScore) => {
     status = 200;
     payload = { period_days: 7, stocks: [{
-      ticker: 'BK', buzz_score: buzzScore, trade_count: 0, market_count: 0,
+      ticker: 'PTY', buzz_score: buzzScore, trade_count: 0, market_count: 0,
       current_market_count: 0, total_liquidity: 0,
     }] };
     const client = new AdanosClient({ apiKey: 'test-key', baseUrl });
-    const result = await client.polymarket.compare(['BNY', 'SAP.DE', 'BK']);
+    const result = await client.polymarket.compare(['BNY', 'SAP.DE', 'PTY']);
     expect(result).toEqual(payload);
-    expect(requestUrl.searchParams.get('tickers')).toBe('BNY,SAP.DE,BK');
+    expect(requestUrl.searchParams.get('tickers')).toBe('BNY,SAP.DE,PTY');
     expect(result.stocks[0].buzz_score).toBe(buzzScore);
     expect(result.stocks[0].trend_history).toBeUndefined();
   });

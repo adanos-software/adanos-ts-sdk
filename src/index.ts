@@ -346,7 +346,7 @@ export type NewsStatsResponse = StatsResponse;
 
 export interface StockSearchSummary {
   mentions: number;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   sentiment_score?: number | null;
 }
@@ -377,7 +377,7 @@ export interface CompareResponse {
 export interface CompareStockItem {
   ticker: string;
   company_name?: string | null;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_posts: number;
@@ -386,18 +386,18 @@ export interface CompareStockItem {
   bullish_pct?: number | null;
   bearish_pct?: number | null;
   total_upvotes: number;
-  trend_history: number[];
+  trend_history?: number[];
 }
 
 export interface MarketSentimentDriver {
   ticker: string;
-  buzz_score: number;
+  buzz_score: number | null;
   sentiment_score?: number | null;
   mentions: number;
 }
 
 export interface RedditMarketSentiment {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_posts: number;
@@ -410,8 +410,8 @@ export interface RedditMarketSentiment {
   neutral_count: number;
   bullish_pct: number | null;
   bearish_pct: number | null;
-  trend_history: number[];
-  drivers: MarketSentimentDriver[];
+  trend_history?: number[];
+  drivers?: MarketSentimentDriver[];
 }
 
 export interface RedditRawMentionItem {
@@ -491,7 +491,7 @@ export interface NewsTopMention {
 
 export interface NewsSearchSummary {
   mentions: number;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   sentiment_score?: number | null;
 }
@@ -553,14 +553,14 @@ export interface NewsTrendingCountry extends NewsTrendingGroupBase {
 export interface NewsCompareStockItem {
   ticker: string;
   company_name?: string | null;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   source_count: number;
   sentiment_score?: number | null;
   bullish_pct?: number | null;
   bearish_pct?: number | null;
-  trend_history: number[];
+  trend_history?: number[];
 }
 
 export interface NewsCompareResponse {
@@ -569,7 +569,7 @@ export interface NewsCompareResponse {
 }
 
 export interface NewsMarketSentiment {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_articles: number;
@@ -581,8 +581,8 @@ export interface NewsMarketSentiment {
   neutral_count: number;
   bullish_pct: number | null;
   bearish_pct: number | null;
-  trend_history: number[];
-  drivers: MarketSentimentDriver[];
+  trend_history?: number[];
+  drivers?: MarketSentimentDriver[];
 }
 
 export interface NewsRawMentionItem {
@@ -609,7 +609,7 @@ export interface NewsRawMentionsResponse {
 
 export interface XTrendingStock {
   ticker: string;
-  buzz_score: number;
+  buzz_score: number | null;
   trend: 'rising' | 'falling' | 'stable';
   mentions: number;
   company_name?: string | null;
@@ -624,7 +624,7 @@ export interface XTrendingStock {
 
 export interface XStockDetail {
   ticker: string;
-  found: boolean;
+  found?: boolean;
   company_name?: string | null;
   buzz_score?: number | null;
   mentions?: number | null;
@@ -655,7 +655,7 @@ export interface XDailyTrendItem {
 
 export interface XSearchSummary {
   mentions: number;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   sentiment_score?: number | null;
 }
@@ -676,7 +676,7 @@ export type XSearchResponse = SearchResponse<XSearchResultItem>;
 export interface XCompareStockItem {
   ticker: string;
   company_name?: string | null;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_tweets: number;
@@ -714,7 +714,7 @@ export interface XTopAuthor {
 }
 
 interface XTrendingGroupBase {
-  buzz_score: number;
+  buzz_score: number | null;
   trend: 'rising' | 'falling' | 'stable';
   mentions: number;
   unique_tickers: number;
@@ -736,7 +736,7 @@ export interface XTrendingCountry extends XTrendingGroupBase {
 }
 
 export interface XMarketSentiment {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_tweets: number;
@@ -749,8 +749,8 @@ export interface XMarketSentiment {
   neutral_count: number;
   bullish_pct: number | null;
   bearish_pct: number | null;
-  trend_history: number[];
-  drivers: MarketSentimentDriver[];
+  trend_history?: number[];
+  drivers?: MarketSentimentDriver[];
 }
 
 export interface XRawMentionItem {
@@ -780,7 +780,7 @@ export type XStatsResponse = StatsResponse;
 
 export interface PolymarketTrendingStock {
   ticker: string;
-  buzz_score: number;
+  buzz_score: number | null;
   trend: 'rising' | 'falling' | 'stable';
   trade_count: number;
   market_count: number;
@@ -862,7 +862,7 @@ export interface PolymarketStockDetail {
 }
 
 interface PolymarketTrendingGroupBase {
-  buzz_score: number;
+  buzz_score: number | null;
   trend: 'rising' | 'falling' | 'stable';
   trade_count: number;
   market_count: number;
@@ -909,17 +909,17 @@ export interface PolymarketCompareResponse {
 export interface PolymarketMarketSentimentDriver {
   ticker: string;
   trade_count: number;
-  buzz_score: number;
+  buzz_score: number | null;
   sentiment_score?: number | null;
 }
 
 export interface PolymarketMarketSentiment {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   trade_count: number;
   market_count: number;
   current_market_count: number;
-  unique_traders: number | null;
+  unique_traders?: number | null;
   total_liquidity: number;
   active_tickers: number;
   sentiment_score?: number | null;
@@ -928,12 +928,12 @@ export interface PolymarketMarketSentiment {
   neutral_count: number;
   bullish_pct: number;
   bearish_pct: number;
-  trend_history: number[];
-  drivers: PolymarketMarketSentimentDriver[];
+  trend_history?: number[];
+  drivers?: PolymarketMarketSentimentDriver[];
 }
 
 export interface PolymarketSearchSummary {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   trade_count: number;
   sentiment_score?: number | null;
@@ -946,7 +946,7 @@ export interface PolymarketSearchResultItem {
   exchange?: string | null;
   sector?: string | null;
   country?: string | null;
-  aliases: string[];
+  aliases?: string[];
   summary: PolymarketSearchSummary;
 }
 
@@ -1098,7 +1098,7 @@ export interface CryptoTokenSentiment {
 
 export interface CryptoSearchSummary {
   mentions: number;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   sentiment_score?: number | null;
 }
@@ -1127,7 +1127,7 @@ export interface CryptoCompareResponse {
 export interface CryptoCompareTokenItem {
   symbol: string;
   name?: string | null;
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_posts: number;
@@ -1149,7 +1149,7 @@ export interface CryptoRawMentionsResponse {
 }
 
 export interface CryptoMarketSentiment {
-  buzz_score: number;
+  buzz_score: number | null;
   trend?: 'rising' | 'falling' | 'stable' | null;
   mentions: number;
   unique_posts: number;
@@ -1165,14 +1165,14 @@ export interface CryptoMarketSentiment {
   neutral_count: number;
   bullish_pct: number | null;
   bearish_pct: number | null;
-  trend_history: number[];
-  drivers: CryptoMarketSentimentDriver[];
+  trend_history?: number[];
+  drivers?: CryptoMarketSentimentDriver[];
 }
 
 export interface CryptoMarketSentimentDriver {
   symbol: string;
   mentions: number;
-  buzz_score: number;
+  buzz_score: number | null;
   sentiment_score?: number | null;
 }
 
@@ -1384,7 +1384,7 @@ export class RedditNamespace extends PlatformNamespace {
     });
   }
 
-  /** Get sentiment for a specific stock ticker. */
+  /** Get Reddit sentiment for a stock ticker without a dollar sign. */
   async stock(ticker: string, options: StockOptions = {}): Promise<StockSentiment> {
     return this.request(`/stock/${encodeURIComponent(ticker)}`, {
       ...periodParams(options),
@@ -1414,7 +1414,7 @@ export class RedditNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare multiple stocks side-by-side. */
+  /** Compare up to 10 distinct Reddit tickers, ignoring case. Entries with a $ get zero activity. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<CompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
@@ -1477,7 +1477,7 @@ export class NewsNamespace extends PlatformNamespace {
     });
   }
 
-  /** Get sentiment for a specific stock ticker from news. */
+  /** Look up News by company or ETF key or listing. Read the canonical ticker from the response. */
   async stock(ticker: string, options: StockOptions = {}): Promise<NewsStockSentiment> {
     return this.request(`/stock/${encodeURIComponent(ticker)}`, {
       ...periodParams(options),
@@ -1506,7 +1506,7 @@ export class NewsNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare multiple stocks side-by-side using news sentiment. */
+  /** Compare News stocks. Aliases of the same company share a row. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<NewsCompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
@@ -1566,14 +1566,14 @@ export class XNamespace extends PlatformNamespace {
     });
   }
 
-  /** Get X/Twitter sentiment for a specific stock ticker. */
+  /** Look up X by company or ETF key or listing. A request for GOOG can return GOOGL. */
   async stock(ticker: string, options: StockOptions = {}): Promise<XStockDetail> {
     return this.request(`/stock/${encodeURIComponent(ticker)}`, {
       ...periodParams(options),
     });
   }
 
-  /** Get raw X/Twitter mentions for a specific stock ticker. */
+  /** Get X mentions by key or listing. Use BRK for Berkshire share classes. */
   async mentions(ticker: string, options: RawMentionsOptions = {}): Promise<XRawMentionsResponse> {
     return this.request(`/stock/${encodeURIComponent(ticker)}/mentions`, {
       ...periodParams(options),
@@ -1587,7 +1587,7 @@ export class XNamespace extends PlatformNamespace {
     return this.request(`/stock/${encodeURIComponent(ticker)}/explain`);
   }
 
-  /** Search for stocks by name or ticker on X/Twitter. */
+  /** Search X by name or symbol. Current holders of a symbol precede former holders. */
   async search(query: string, options: SearchOptions = {}): Promise<XSearchResponse> {
     return this.request('/search', {
       q: query,
@@ -1595,7 +1595,7 @@ export class XNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare multiple stocks side-by-side on X/Twitter. */
+  /** Compare X stocks. Aliases of the same company share a row. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<XCompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
@@ -1655,7 +1655,7 @@ export class PolymarketNamespace extends PlatformNamespace {
     });
   }
 
-  /** Get Polymarket sentiment for a Graph company or ETF key, such as BRK, EWG, or SAP.DE. */
+  /** Look up Polymarket by company or ETF key or listing, such as BRK, GOOG or SAP.DE. */
   async stock(ticker: string, options: StockOptions = {}): Promise<PolymarketStockDetail> {
     return this.request(`/stock/${encodeURIComponent(ticker)}`, {
       ...periodParams(options),
@@ -1679,7 +1679,7 @@ export class PolymarketNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare Polymarket company or ETF keys and country-qualified listing symbols. */
+  /** Compare Polymarket stocks. Aliases of the same company share a row. */
   async compare(tickers: string[], options: CompareOptions = {}): Promise<PolymarketCompareResponse> {
     return this.request('/compare', {
       tickers: tickers.join(','),
@@ -1755,7 +1755,7 @@ export class RedditCryptoNamespace extends PlatformNamespace {
     });
   }
 
-  /** Compare multiple crypto tokens side-by-side. */
+  /** Compare up to 10 distinct tokens, ignoring case. Entries with a $ get zero activity. */
   async compare(symbols: string[], options: CompareOptions = {}): Promise<CryptoCompareResponse> {
     return this.request('/compare', {
       symbols: symbols.join(','),

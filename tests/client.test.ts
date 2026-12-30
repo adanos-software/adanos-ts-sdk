@@ -924,6 +924,18 @@ describe('X trending', () => {
 // ── X stock ─────────────────────────────────────────────────────────
 
 describe('X stock', () => {
+  it('keeps the requested listing and reads the returned company key', async () => {
+    mockFetch(200, { ticker: 'GOOGL', found: false });
+    expect(await client().x.stock('GOOG')).toEqual({ ticker: 'GOOGL', found: false });
+    expect(requestUrl().pathname).toBe('/x/stocks/v1/stock/GOOG');
+  });
+
+  it.each(['BRK.B', 'BRK-B'])('preserves the error for share class %s', async (ticker) => {
+    mockFetch(422, { detail: [{ loc: ['path', 'ticker'], msg: 'Invalid ticker' }] });
+    await expect(client().x.stock(ticker)).rejects.toMatchObject({ status: 422 });
+    expect(requestUrl().pathname).toBe(`/x/stocks/v1/stock/${ticker}`);
+  });
+
   it('returns stock detail', async () => {
     mockFetch(200, X_STOCK_DETAIL);
     const result = await client().x.stock('NVDA');
@@ -966,10 +978,10 @@ describe('X explain', () => {
     expect(Object.keys(requestParams())).toHaveLength(0);
   });
 
-  it('encodes ticker path segments', async () => {
-    mockFetch(200, { ...EXPLAIN_RESPONSE, ticker: 'GME' });
-    const result = await client().x.explain('$GME');
-    expect(result.ticker).toBe('GME');
+  it('encodes a cashtag and preserves the validation error', async () => {
+    const payload = { detail: [{ loc: ['path', 'ticker'], msg: 'Invalid ticker', type: 'string_pattern_mismatch' }] };
+    mockFetch(422, payload);
+    await expect(client().x.explain('$GME')).rejects.toMatchObject({ status: 422, payload });
     expect(requestUrl().pathname).toBe('/x/stocks/v1/stock/%24GME/explain');
   });
 });
@@ -977,6 +989,13 @@ describe('X explain', () => {
 // ── X search ────────────────────────────────────────────────────────
 
 describe('X search', () => {
+  it('distinguishes a failed lookup from an empty search', async () => {
+    const payload = { detail: 'X identity lookup unavailable' };
+    mockFetch(503, payload);
+    await expect(client().x.search('BK')).rejects.toMatchObject({ status: 503, payload });
+    expect(requestParams().q).toBe('BK');
+  });
+
   it('searches stocks with summary payload', async () => {
     mockFetch(200, {
       query: 'NVDA',
@@ -1004,6 +1023,18 @@ describe('X search', () => {
 // ── X compare ───────────────────────────────────────────────────────
 
 describe('X compare', () => {
+  it('keeps one canonical row for aliases and a separate invalid entry', async () => {
+    const counts = { mentions: 0, unique_tweets: 0, total_upvotes: 0 };
+    const stocks = [
+      { ticker: 'GOOGL', buzz_score: null, ...counts },
+      { ticker: 'MS$F', buzz_score: 0, ...counts },
+    ];
+    mockFetch(200, { period_days: 1, stocks });
+    const result = await client().x.compare(['GOOG', 'GOOGL', 'MS$F']);
+    expect(requestParams().tickers).toBe('GOOG,GOOGL,MS$F');
+    expect(result.stocks).toEqual(stocks);
+  });
+
   it('joins tickers', async () => {
     mockFetch(200, X_COMPARE_RESPONSE);
     const result = await client().x.compare(['NVDA', 'AMD']);
