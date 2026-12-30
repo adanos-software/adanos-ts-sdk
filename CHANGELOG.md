@@ -7,6 +7,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Deprecated
+
+- `days`. Use `from` and `to` instead. `days` works until API 2.0.0. Editors now show it as deprecated.
+
 ## [2.10.1] - 2026-12-30
 
 ### Fixed
