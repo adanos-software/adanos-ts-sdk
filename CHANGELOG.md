@@ -7,6 +7,19 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.10.1] - 2026-12-30
+
+### Fixed
+
+- Response types now allow `buzz_score` to be `null` when a score is unavailable. A score of `0` remains a valid result.
+- Comparison and market responses can omit `trend_history`, and market responses can omit `drivers`. X stock details can omit `found`.
+- Polymarket search results can omit `aliases`, and Polymarket market sentiment can omit `unique_traders`.
+
+### Upgrading
+
+- With `strictNullChecks`, guard scores before arithmetic and use a fallback such as `market.drivers ?? []` when iterating. These type corrections may require changes in your code.
+- On API 1.60.1, X, News and Polymarket can return one `GOOGL` row for `GOOG` and `GOOGL`. Match comparison rows by `ticker`.
+
 ## [2.10.0] - 2026-12-22
 
 - Expose the optional `type` field on News and Polymarket stock detail.
