@@ -49,7 +49,7 @@ export interface TrendingOptions {
   from?: string;
   /** Inclusive UTC end date (`YYYY-MM-DD`). Recommended for explicit periods. */
   to?: string;
-  /** Legacy period shorthand in days. Do not combine with both `from` and `to`. */
+  /** @deprecated Use `from` and `to`. `days` works until API 2.0.0. Do not combine it with `from`. */
   days?: number;
   /** Max results (1-100). Default: 20. */
   limit?: number;
@@ -62,7 +62,7 @@ export interface TrendingOptions {
 export interface TrendingGroupOptions {
   from?: string;
   to?: string;
-  /** Legacy period shorthand in days. Do not combine with both `from` and `to`. */
+  /** @deprecated Use `from` and `to`. `days` works until API 2.0.0. Do not combine it with `from`. */
   days?: number;
   limit?: number;
   offset?: number;
@@ -73,7 +73,7 @@ export interface StockOptions {
   from?: string;
   /** Inclusive UTC end date (`YYYY-MM-DD`). Recommended for explicit periods. */
   to?: string;
-  /** Legacy period shorthand in days. Do not combine with both `from` and `to`. */
+  /** @deprecated Use `from` and `to`. `days` works until API 2.0.0. Do not combine it with `from`. */
   days?: number;
 }
 
@@ -92,7 +92,7 @@ export interface RawMentionsOptions {
   from?: string;
   /** Inclusive UTC end date (`YYYY-MM-DD`). Recommended for raw mention windows. */
   to?: string;
-  /** Legacy period shorthand in days. Do not combine with both `from` and `to`. */
+  /** @deprecated Use `from` and `to`. `days` works until API 2.0.0. Do not combine it with `from`. */
   days?: number;
   /** Max raw rows to return. */
   limit?: number;
